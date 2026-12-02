@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>I'm Sorry 🥺💗</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💗</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --pink: #ff8fab;
+    --pink-light: #ffc2d1;
+    --pink-pale: #fff0f3;
+    --deep: #c9184a;
+    --ink: #4a2c35;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    font-family: "Baloo 2", system-ui, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(160deg, #ffe5ec 0%, #ffc2d1 45%, #ffb3c6 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* floating background hearts */
+  .float-heart {
+    position: fixed;
+    bottom: -40px;
+    pointer-events: none;
+    z-index: 0;
+    animation: floatUp linear forwards;
+    opacity: 0.85;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.9; }
+    50%  { transform: translateY(-55vh) translateX(20px) rotate(15deg); }
+    100% { transform: translateY(-110vh) translateX(-20px) rotate(-10deg); opacity: 0; }
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 28px 18px 60px;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: clamp(2.4rem, 7vw, 4rem);
+    font-weight: 800;
+    color: var(--deep);
+    text-shadow: 3px 3px 0 #fff;
+    animation: wobble 2.4s ease-in-out infinite;
+    margin-bottom: 6px;
+  }
+  @keyframes wobble {
+    0%, 100% { transform: rotate(-2deg) scale(1); }
+    50%      { transform: rotate(2deg) scale(1.04); }
+  }
+  .subtitle {
+    text-align: center;
+    font-size: 1.15rem;
+    margin-bottom: 26px;
+    opacity: 0.85;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  /* side panel with the sit-up buddy */
+  .side {
+    position: sticky;
+    top: 20px;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(6px);
+    border-radius: 28px;
+    padding: 18px 16px 16px;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(201, 24, 74, 0.18);
+    border: 3px dashed var(--pink);
+  }
+  .bubble {
+    position: relative;
+    display: inline-block;
+    background: #fff;
+    border: 3px solid var(--pink);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-weight: 700;
+    color: var(--deep);
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+    min-height: 40px;
+    transition: transform 0.2s;
+  }
+  .bubble::after {
+    content: "";
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 9px solid transparent;
+    border-top-color: var(--pink);
+  }
+  .bubble.pop { animation: pop 0.35s ease; }
+  @keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+  }
+  #buddy { width: 100%; max-width: 240px; height: auto; display: block; margin: 0 auto; }
+  #buddy.happy { animation: jump 0.6s ease-in-out infinite; }
+  @keyframes jump {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-14px); }
+  }
+  .tear { animation: tear 1.4s ease-in infinite; transform-box: fill-box; }
+  .tear.t2 { animation-delay: 0.7s; }
+  @keyframes tear {
+    0%   { transform: translateY(0); opacity: 0; }
+    20%  { opacity: 1; }
+    100% { transform: translateY(26px); opacity: 0; }
+  }
+  .sweat { animation: sweat 1.2s ease-in infinite; transform-box: fill-box; }
+  @keyframes sweat {
+    0%   { transform: translate(0, 0); opacity: 0; }
+    30%  { opacity: 1; }
+    100% { transform: translate(8px, 22px); opacity: 0; }
+  }
+  .counter {
+    margin-top: 6px;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--deep);
+  }
+  .counter small { display: block; font-weight: 500; font-size: 0.85rem; color: var(--ink); opacity: 0.75; }
+
+  /* main card */
+  .card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(6px);
+    border-radius: 28px;
+    padding: 30px 28px;
+    box-shadow: 0 12px 30px rgba(201, 24, 74, 0.18);
+    position: relative;
+  }
+  .card::before {
+    content: "💌";
+    position: absolute;
+    top: -22px;
+    right: 22px;
+    font-size: 2.6rem;
+    animation: wobble 3s ease-in-out infinite;
+  }
+  .letter {
+    font-family: "Caveat", cursive;
+    font-size: clamp(1.35rem, 3.4vw, 1.65rem);
+    line-height: 1.45;
+    background:
+      repeating-linear-gradient(transparent, transparent 37px, rgba(255, 143, 171, 0.35) 38px);
+    padding: 4px 6px 10px;
+  }
+  .letter p { margin-bottom: 14px; }
+  .letter .sign { text-align: right; font-weight: 700; color: var(--deep); }
+
+  .divider { text-align: center; font-size: 1.4rem; margin: 18px 0 10px; letter-spacing: 8px; }
+
+  .question {
+    text-align: center;
+    font-size: clamp(1.6rem, 4.5vw, 2.2rem);
+    font-weight: 800;
+    color: var(--deep);
+    margin-bottom: 6px;
+  }
+  .plea {
+    text-align: center;
+    min-height: 32px;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    min-height: 120px;
+  }
+  button {
+    font-family: inherit;
+    font-weight: 800;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    padding: 0.45em 1.2em;
+    transition: font-size 0.35s cubic-bezier(.34,1.56,.64,1), transform 0.15s, box-shadow 0.15s;
+    line-height: 1.2;
+  }
+  button:active { transform: scale(0.94); }
+  #yesBtn {
+    font-size: 1.3rem;
+    color: #fff;
+    background: linear-gradient(135deg, #ff4d8d, var(--deep));
+    box-shadow: 0 6px 0 #8a0f33, 0 10px 22px rgba(201, 24, 74, 0.35);
+    animation: heartbeat 1.3s ease-in-out infinite;
+  }
+  #yesBtn:hover { box-shadow: 0 6px 0 #8a0f33, 0 14px 28px rgba(201, 24, 74, 0.5); }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15%      { transform: scale(1.07); }
+    30%      { transform: scale(1); }
+    45%      { transform: scale(1.05); }
+  }
+  #noBtn {
+    font-size: 1.3rem;
+    color: var(--ink);
+    background: #fff;
+    border: 3px solid var(--pink-light);
+    box-shadow: 0 4px 0 var(--pink-light);
+  }
+  #noBtn.gone { animation: poof 0.5s forwards; }
+  @keyframes poof {
+    to { transform: scale(0) rotate(180deg); opacity: 0; }
+  }
+
+  /* celebration */
+  #yay { display: none; text-align: center; padding: 10px 0; }
+  #yay.show { display: block; animation: popIn 0.6s cubic-bezier(.34,1.56,.64,1); }
+  @keyframes popIn {
+    from { transform: scale(0.3); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+  #yay h2 {
+    font-size: clamp(2.4rem, 8vw, 3.6rem);
+    color: var(--deep);
+    text-shadow: 3px 3px 0 #fff;
+    line-height: 1.1;
+  }
+  #yay p { font-size: 1.25rem; margin-top: 10px; }
+  #yay .big-heart {
+    font-size: 5rem;
+    display: inline-block;
+    animation: heartbeat 1s ease-in-out infinite;
+    margin-top: 12px;
+  }
+  #yay .tiny { font-size: 0.95rem; opacity: 0.7; margin-top: 14px; }
+
+  .rain {
+    position: fixed;
+    top: -50px;
+    pointer-events: none;
+    z-index: 50;
+    animation: fall linear forwards;
+  }
+  @keyframes fall {
+    to { transform: translateY(115vh) rotate(360deg); }
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 28px;
+    font-size: 0.95rem;
+    opacity: 0.7;
+  }
+
+  @media (max-width: 760px) {
+    .layout { grid-template-columns: 1fr; }
+    .side { position: relative; top: 0; max-width: 320px; margin: 0 auto; }
+    .card { padding: 26px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <h1>I'm Sorry 🥺</h1>
+  <p class="subtitle">a very serious apology website, made with a lot of love (and a lot of sit-ups)</p>
+
+  <div class="layout">
+
+    <!-- SIDE: the sit-up buddy -->
+    <aside class="side">
+      <div class="bubble" id="bubble">Sorry na baba 😭</div>
+
+      <svg id="buddy" viewBox="0 0 200 240" aria-label="A little guy holding his ears doing sit-ups to say sorry">
+        <!-- shadow -->
+        <ellipse cx="100" cy="224" rx="48" ry="7" fill="rgba(201,24,74,0.15)" />
+        <!-- shoes (stay on the ground) -->
+        <ellipse cx="85" cy="214" rx="12" ry="6.5" fill="#5a3e36" />
+        <ellipse cx="115" cy="214" rx="12" ry="6.5" fill="#5a3e36" />
+
+        <g id="bodyGroup">
+          <animateTransform attributeName="transform" type="translate"
+            values="0 0; 0 21; 0 0" keyTimes="0; 0.5; 1" calcMode="spline"
+            keySplines="0.45 0 0.55 1; 0.45 0 0.55 1" dur="1.2s" repeatCount="indefinite" />
+
+          <!-- left leg -->
+          <g>
+            <animateTransform attributeName="transform" type="rotate"
+              values="0 88 150; 50 88 150; 0 88 150" keyTimes="0; 0.5; 1" calcMode="spline"
+              keySplines="0.45 0 0.55 1; 0.45 0 0.55 1" dur="1.2s" repeatCount="indefinite" />
+            <line x1="88" y1="150" x2="88" y2="180" stroke="#6c8cff" stroke-width="14" stroke-linecap="round" />
+            <g>
+              <animateTransform attributeName="transform" type="rotate"
+                values="0 88 180; -100 88 180; 0 88 180" keyTimes="0; 0.5; 1" calcMode="spline"
+                keySplines="0.45 0 0.55 1; 0.45 0 0.55 1" dur="1.2s" repeatCount="indefinite" />
+              <line x1="88" y1="180" x2="88" y2="208" stroke="#6c8cff" stroke-width="13" stroke-linecap="round" />
+            </g>
+          </g>
+          <!-- right leg -->
+          <g>
+            <animateTransform attributeName="transform" type="rotate"
+              values="0 112 150; -50 112 150; 0 112 150" keyTimes="0; 0.5; 1" calcMode="spline"
+              keySplines="0.45 0 0.55 1; 0.45 0 0.55 1" dur="1.2s" repeatCount="indefinite" />
+            <line x1="112" y1="150" x2="112" y2="180" stroke="#6c8cff" stroke-width="14" stroke-linecap="round" />
+            <g>
+              <animateTransform attributeName="transform" type="rotate"
+                values="0 112 180; 100 112 180; 0 112 180" keyTimes="0; 0.5; 1" calcMode="spline"
+                keySplines="0.45 0 0.55 1; 0.45 0 0.55 1" dur="1.2s" repeatCount="indefinite" />
+              <line x1="112" y1="180" x2="112" y2="208" stroke="#6c8cff" stroke-width="13" stroke-linecap="round" />
+            </g>
+          </g>
+
+          <!-- torso -->
+          <rect x="73" y="102" width="54" height="56" rx="22" fill="#ff8fab" />
+          <path d="M100 138 C 92 130, 86 124, 92 119 C 96 116, 100 120, 100 123 C 100 120, 104 116, 108 119 C 114 124, 108 130, 100 138 Z" fill="#fff" opacity="0.9" />
+
+          <!-- ears -->
+          <circle cx="66" cy="74" r="8" fill="#f7c8a6" />
+          <circle cx="134" cy="74" r="8" fill="#f7c8a6" />
+          <!-- head -->
+          <circle cx="100" cy="70" r="34" fill="#ffdcc2" />
+          <!-- hair -->
+          <path d="M66 68 Q 64 32 100 31 Q 136 32 134 68 Q 124 50 104 52 Q 96 46 88 54 Q 76 54 66 68 Z" fill="#3d2b2b" />
+          <path d="M98 33 Q 101 20 111 27" stroke="#3d2b2b" stroke-width="5" fill="none" stroke-linecap="round" />
+
+          <!-- blush -->
+          <ellipse cx="80" cy="84" rx="7" ry="4" fill="#ff8fab" opacity="0.65" />
+          <ellipse cx="120" cy="84" rx="7" ry="4" fill="#ff8fab" opacity="0.65" />
+
+          <!-- sad face -->
+          <g id="sadFace">
+            <path d="M81 63 L 93 59" stroke="#3d2b2b" stroke-width="3" stroke-linecap="round" />
+            <path d="M107 59 L 119 63" stroke="#3d2b2b" stroke-width="3" stroke-linecap="round" />
+            <ellipse cx="88" cy="73" rx="4.5" ry="5.5" fill="#3d2b2b" />
+            <ellipse cx="112" cy="73" rx="4.5" ry="5.5" fill="#3d2b2b" />
+            <circle cx="89.5" cy="71" r="1.7" fill="#fff" />
+            <circle cx="113.5" cy="71" r="1.7" fill="#fff" />
+            <path d="M91 92 Q 95.5 87 100 91 Q 104.5 87 109 92" stroke="#3d2b2b" stroke-width="2.6" fill="none" stroke-linecap="round" />
+            <path class="tear" d="M85 79 Q 82 84 85 86 Q 88 84 85 79 Z" fill="#8ecae6" />
+            <path class="tear t2" d="M115 79 Q 112 84 115 86 Q 118 84 115 79 Z" fill="#8ecae6" />
+          </g>
+
+          <!-- happy face -->
+          <g id="happyFace" style="display:none">
+            <path d="M82 74 Q 88 65 94 74" stroke="#3d2b2b" stroke-width="3" fill="none" stroke-linecap="round" />
+            <path d="M106 74 Q 112 65 118 74" stroke="#3d2b2b" stroke-width="3" fill="none" stroke-linecap="round" />
+            <path d="M88 85 Q 100 101 112 85 Z" fill="#c9184a" />
+            <path d="M93 91 Q 100 96 107 91" fill="#ff8fab" />
+          </g>
+
+          <!-- arms holding ears -->
+          <path d="M82 114 Q 50 104 61 78" stroke="#ff8fab" stroke-width="12" fill="none" stroke-linecap="round" />
+          <path d="M118 114 Q 150 104 139 78" stroke="#ff8fab" stroke-width="12" fill="none" stroke-linecap="round" />
+          <circle cx="63" cy="74" r="7.5" fill="#ffdcc2" stroke="#f7c8a6" stroke-width="1.5" />
+          <circle cx="137" cy="74" r="7.5" fill="#ffdcc2" stroke="#f7c8a6" stroke-width="1.5" />
+
+          <!-- sweat drop -->
+          <path id="sweat" class="sweat" d="M146 44 Q 141 52 146 55 Q 151 52 146 44 Z" fill="#8ecae6" />
+        </g>
+      </svg>
+
+      <div class="counter" id="counter">Uthak-baithak: <span id="count">0</span> 🥵
+        <small>holding my ears till you forgive me</small>
+      </div>
+    </aside>
+
+    <!-- MAIN: letter + question -->
+    <main class="card">
+      <div id="ask">
+        <div class="letter">
+          <p>Hey <span id="herName">my love</span>,</p>
+          <p>I know I messed up. Not once, not twice, but enough times that you deserved so much better from me. I'm really, truly sorry for all of it: the things I said, the things I did, and the things I should have done but didn't.</p>
+          <p>You are the best thing in my life, and I hate that I ever made you feel anything less than loved. I never, ever want to hurt you. Not even a tiny bit.</p>
+          <p>I love you a lot. Like, a LOT a lot. More than momos, more than sleep, more than winning arguments (and you know how much I love those 😅).</p>
+          <p>So here I am, holding my ears, doing uthak-baithak, hoping you'll give this idiot one more chance. 🥺👉👈</p>
+          <p class="sign">Forever yours,<br /><span id="myName">your idiot</span> 💗</p>
+        </div>
+
+        <div class="divider">🌸💗🌸</div>
+
+        <div class="question">So... maaf kiya? 🥹</div>
+        <div class="plea" id="plea">&nbsp;</div>
+
+        <div class="buttons">
+          <button id="yesBtn">Maaf Kiya 💖</button>
+          <button id="noBtn">Ma Chuda 😤</button>
+        </div>
+      </div>
+
+      <div id="yay">
+        <h2>YAYYYY 🥳💖</h2>
+        <p>Thank you for forgiving me! I promise to be better, every single day.</p>
+        <p><b>I love you sooo much</b>, and I'm never letting you go. 💗</p>
+        <div class="big-heart">💖</div>
+        <p class="tiny">(screenshot this and send it to me, it counts as a legally binding maafi 📸)</p>
+      </div>
+    </main>
+  </div>
+
+  <footer>made with 💗 and sore legs</footer>
+</div>
+
+<script>
+  /* ========= EDIT THESE ========= */
+  const HER_NAME = "my love";      // e.g. "Riya" or "Babu"
+  const MY_NAME  = "your idiot";   // your name or nickname
+  /* ============================== */
+
+  document.getElementById("herName").textContent = HER_NAME;
+  document.getElementById("myName").textContent = MY_NAME;
+
+  const yesBtn  = document.getElementById("yesBtn");
+  const noBtn   = document.getElementById("noBtn");
+  const plea    = document.getElementById("plea");
+  const bubble  = document.getElementById("bubble");
+  const buddy   = document.getElementById("buddy");
+  const countEl = document.getElementById("count");
+
+  // sit-up counter (one rep every 1.2s, matches the animation)
+  let reps = 0;
+  const repTimer = setInterval(() => {
+    reps++;
+    countEl.textContent = reps;
+  }, 1200);
+
+  // floating hearts in the background
+  const bgEmojis = ["💗", "💕", "💖", "🌸", "✨", "💞"];
+  function spawnFloatHeart() {
+    const h = document.createElement("span");
+    h.className = "float-heart";
+    h.textContent = bgEmojis[Math.floor(Math.random() * bgEmojis.length)];
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.fontSize = 14 + Math.random() * 22 + "px";
+    h.style.animationDuration = 7 + Math.random() * 6 + "s";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 14000);
+  }
+  setInterval(spawnFloatHeart, 650);
+  for (let i = 0; i < 6; i++) setTimeout(spawnFloatHeart, i * 200);
+
+  // Ma Chuda clicks: Maaf Kiya grows, Ma Chuda shrinks
+  const pleas = [
+    "Arey please 🥺",
+    "Sach me sorry hu baba 😭",
+    "Dekho kitni sit-ups kar raha hu 🥵",
+    "Ek chance aur do na 👉👈",
+    "Momos khilaunga, promise 🥟",
+    "Tumhari saari baatein maanunga 🙇",
+    "Ma Chuda button bhi thak gaya hai 😮‍💨",
+    "Ab toh maaf kar do 🙏",
+    "Bas ek click, Maaf Kiya pe 💗",
+  ];
+  const bubbles = [
+    "Please please 🥺",
+    "I'm sooo sorry 😭",
+    "Legs are dying 🥵",
+    "Ek aur chance? 👉👈",
+    "Momos? 🥟",
+    "Pleaseeee 🙏",
+    "Haan haan, galti meri 😔",
+    "I love youuu 💗",
+    "Click the big one 👉",
+  ];
+
+  let yesSize = 1.3;   // rem
+  let noSize  = 1.3;   // rem
+  let noClicks = 0;
+
+  noBtn.addEventListener("click", () => {
+    const i = Math.min(noClicks, pleas.length - 1);
+    plea.textContent = pleas[i];
+    bubble.textContent = bubbles[i];
+    bubble.classList.remove("pop");
+    void bubble.offsetWidth;
+    bubble.classList.add("pop");
+    noClicks++;
+
+    yesSize = Math.min(yesSize * 1.35, window.innerWidth < 600 ? 4.2 : 6.5);
+    noSize  = noSize * 0.78;
+    yesBtn.style.fontSize = yesSize + "rem";
+    noBtn.style.fontSize  = noSize + "rem";
+
+    if (noSize < 0.42) {
+      noBtn.classList.add("gone");
+      setTimeout(() => noBtn.remove(), 500);
+      plea.textContent = "Ma Chuda button ne bhi maaf kar diya 😌 ab tumhari baari";
+    }
+  });
+
+  // Maaf Kiya: celebrate!
+  yesBtn.addEventListener("click", () => {
+    document.getElementById("ask").style.display = "none";
+    document.getElementById("yay").classList.add("show");
+
+    clearInterval(repTimer);
+    buddy.setCurrentTime(0);
+    buddy.pauseAnimations();
+    document.getElementById("sadFace").style.display = "none";
+    document.getElementById("happyFace").style.display = "inline";
+    document.getElementById("sweat").style.display = "none";
+    buddy.classList.add("happy");
+    bubble.textContent = "Thank youuu 💖";
+    document.querySelector(".counter").innerHTML =
+      "Final count: " + reps + " 🏆<small>worth every single one</small>";
+
+    heartRain();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  function heartRain() {
+    const rainEmojis = ["💖", "💗", "💕", "💘", "🥰", "🌸", "✨"];
+    for (let i = 0; i < 90; i++) {
+      setTimeout(() => {
+        const r = document.createElement("span");
+        r.className = "rain";
+        r.textContent = rainEmojis[Math.floor(Math.random() * rainEmojis.length)];
+        r.style.left = Math.random() * 100 + "vw";
+        r.style.fontSize = 18 + Math.random() * 26 + "px";
+        r.style.animationDuration = 2.5 + Math.random() * 2.5 + "s";
+        document.body.appendChild(r);
+        setTimeout(() => r.remove(), 5500);
+      }, i * 45);
+    }
+  }
+</script>
+</body>
+</html>
